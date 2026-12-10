@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Produk — SeaSide</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-access="public">
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <header id="site-header" class="topbar"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container stack-6">
+      <div class="row-between">
+        <div class="stack-2">
+          <span class="tag-pill" style="align-self:flex-start;">Katalog Publik</span>
+          <h1 class="h2">Seluruh produk SeaSide</h1>
+        </div>
+        <span id="catalog-count" class="mono text-dim">0 produk</span>
+      </div>
+
+      <!-- Filter Bar -->
+      <form id="catalog-filter-form" class="card stack-4">
+        <div class="grid-12" style="gap:12px; align-items:end;">
+          <div class="col-4 field">
+            <label class="field-label" for="cat-search">Cari Produk</label>
+            <div class="input-pill-wrap">
+              <span class="input-pill-icon" id="search-icon-slot"></span>
+              <input class="input-pill" id="cat-search" type="search" placeholder="Nama produk, SKU, atau deskripsi...">
+            </div>
+          </div>
+          <div class="col-2 field">
+            <label class="field-label" for="cat-category">Kategori</label>
+            <select class="select" id="cat-category">
+              <option value="">Semua kategori</option>
+            </select>
+          </div>
+          <div class="col-2 field">
+            <label class="field-label" for="cat-min">Harga Min (Rp)</label>
+            <input class="input mono" id="cat-min" type="number" min="0" step="1000" placeholder="0">
+          </div>
+          <div class="col-2 field">
+            <label class="field-label" for="cat-max">Harga Maks (Rp)</label>
+            <input class="input mono" id="cat-max" type="number" min="0" step="1000" placeholder="1000000">
+          </div>
+          <div class="col-2 field">
+            <label class="field-label" for="cat-sort">Urutkan</label>
+            <select class="select" id="cat-sort">
+              <option value="newest">Terbaru</option>
+              <option value="price_asc">Harga terendah</option>
+              <option value="price_desc">Harga tertinggi</option>
+              <option value="rating">Rating tertinggi</option>
+            </select>
+          </div>
+        </div>
+        <div class="row-between">
+          <div id="category-pills" class="row" style="gap:6px;"></div>
+          <button type="button" id="cat-reset-btn" class="btn btn-secondary btn-sm">Atur ulang filter</button>
+        </div>
+      </form>
+
+      <!-- Grid -->
+      <div id="catalog-grid" class="product-grid"></div>
+
+      <!-- Pagination -->
+      <div id="catalog-pagination" class="row-between"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/katalog.js"></script>
+</body>
+</html>

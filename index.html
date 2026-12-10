@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SeaSide — Perlengkapan Pesisir &amp; Harian</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-access="public">
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <header id="site-header" class="topbar"></header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero-band">
+      <div class="edge-word" aria-hidden="true">SeaSide</div>
+      <div class="container">
+        <div class="grid-12" style="align-items:center;">
+          <div class="col-5 stack-6">
+            <span class="tag-pill">PT SeaSide Studios</span>
+            <h1 class="h1">Perlengkapan pesisir dengan potongan <span class="serif-accent">ringkas</span>.</h1>
+            <p class="prose text-dim" style="margin:0;">
+              Koleksi pakaian, tas tahan air, dan perlengkapan lapangan harian yang dirancang fungsional untuk iklim tropis dan perjalanan pesisir.
+            </p>
+            <div class="row">
+              <a href="katalog.html" class="btn btn-primary">Jelajahi katalog</a>
+              <a href="katalog.html?sort=rating" class="btn btn-secondary">Produk terlaris</a>
+            </div>
+          </div>
+
+          <div class="col-7">
+            <div class="hero-art-box" aria-hidden="true">
+              <svg class="hero-art-svg" viewBox="0 0 360 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <g class="hero-art-spin">
+                  <circle cx="180" cy="140" r="112" stroke="var(--text-dim)" stroke-width="1" stroke-dasharray="4 4"/>
+                  <circle cx="180" cy="140" r="82" stroke="var(--text-dim)" stroke-width="1"/>
+                  <circle cx="180" cy="140" r="52" stroke="var(--accent)" stroke-width="1"/>
+                </g>
+                <ellipse cx="180" cy="140" rx="126" ry="42" stroke="var(--text-dim)" stroke-width="1"/>
+                <ellipse cx="180" cy="140" rx="42" ry="126" stroke="var(--text-dim)" stroke-width="1"/>
+                <line x1="24" y1="140" x2="336" y2="140" stroke="var(--line)" stroke-width="1"/>
+                <line x1="180" y1="14" x2="180" y2="266" stroke="var(--line)" stroke-width="1"/>
+                <circle cx="180" cy="140" r="6" fill="var(--accent)"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kategori -->
+    <section class="container section-space">
+      <div class="section-header">
+        <span class="tag-pill">Kategori</span>
+        <h2 class="h2">Empat lini utama perlengkapan</h2>
+        <p class="prose text-dim" style="margin:0;">Pilih kategori untuk menyaring katalog berdasarkan kebutuhan harian Anda.</p>
+      </div>
+      <div id="home-categories" class="grid-12 section-inner"></div>
+    </section>
+
+    <!-- Produk Unggulan -->
+    <section class="container section-space">
+      <div class="section-header">
+        <span class="tag-pill">Katalog</span>
+        <h2 class="h2">Produk unggulan terbaru</h2>
+        <p class="prose text-dim" style="margin:0;">Harga transparan dalam Rupiah dengan pelacakan stok secara langsung.</p>
+      </div>
+      <div id="home-featured" class="product-grid section-inner"></div>
+      <div class="text-center section-inner" style="margin-top:24px;">
+        <a href="katalog.html" class="btn btn-secondary">Lihat seluruh katalog</a>
+      </div>
+    </section>
+
+    <!-- Fitur (Corner Frame) -->
+    <section class="container section-space">
+      <div class="section-header">
+        <span class="tag-pill">Standar Layanan</span>
+        <h2 class="h2">Alur belanja terstruktur dari keranjang hingga tiba</h2>
+      </div>
+      <div class="grid-12 section-inner">
+        <div class="col-4 frame stack-3">
+          <span class="meta-label">01 / PENGIRIMAN</span>
+          <h3 class="h3">Tiga opsi kurir terukur</h3>
+          <p class="text-dim" style="margin:0;">Reguler, Instan, dan Sameday dengan kalkulasi ongkos kirim otomatis berdasarkan berat total gramasi pesanan.</p>
+        </div>
+        <div class="col-4 frame stack-3">
+          <span class="meta-label">02 / PEMBAYARAN</span>
+          <h3 class="h3">Simulasi online &amp; transfer</h3>
+          <p class="text-dim" style="margin:0;">Uji alur pembayaran QRIS, Virtual Account, E-Wallet, Kartu, atau verifikasi bukti transfer bank manual oleh admin.</p>
+        </div>
+        <div class="col-4 frame stack-3">
+          <span class="meta-label">03 / PELACAKAN</span>
+          <h3 class="h3">Linimasa status &amp; resi</h3>
+          <p class="text-dim" style="margin:0;">Setiap perubahan status, pembaruan kurir, nomor resi, hingga pengajuan pembatalan tercatat rapi di riwayat pesanan.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ulasan Terbaru (Corner Frame) -->
+    <section class="container section-space">
+      <div class="section-header">
+        <span class="tag-pill">Ulasan Pembeli</span>
+        <h2 class="h2">Catatan penggunaan dari pelanggan</h2>
+      </div>
+      <div id="home-reviews" class="grid-12 section-inner"></div>
+    </section>
+
+    <!-- CTA Penutup -->
+    <section class="container section-space" style="margin-bottom:64px;">
+      <div class="frame text-center stack-4" style="padding:48px 24px; align-items:center;">
+        <span class="tag-pill">Mulai Demo</span>
+        <h2 class="h2">Siap mencoba alur transaksi SeaSide?</h2>
+        <p class="prose text-dim" style="margin:0;">
+          Masuk dengan akun pembeli <code>demo</code> atau daftar akun baru untuk menguji keranjang, voucher, dan pembayaran.
+        </p>
+        <div class="row" style="justify-content:center;">
+          <a href="katalog.html" class="btn btn-primary">Buka katalog</a>
+          <a href="login.html" class="btn btn-secondary">Masuk ke akun</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/index.js"></script>
+</body>
+</html>

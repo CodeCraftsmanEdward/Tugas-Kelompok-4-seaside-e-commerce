@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Registrasi Akun — SeaSide</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-access="public">
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <header id="site-header" class="topbar"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="grid-12">
+        <div class="col-8">
+          <div class="frame stack-4">
+            <span class="tag-pill">Registrasi Pembeli</span>
+            <h1 class="h2">Buat akun SeaSide</h1>
+
+            <div class="banner banner--warn" role="note">
+              <span>Ini aplikasi demo. Data disimpan di peramban Anda tanpa enkripsi. Gunakan NIK dan password contoh, bukan yang asli.</span>
+            </div>
+
+            <div id="register-error" class="banner banner--err hidden" role="alert"></div>
+
+            <form id="register-form" class="stack-4" novalidate>
+              <div class="grid-12" style="gap:16px;">
+                <div class="col-6 field">
+                  <label class="field-label" for="reg-fullname">Nama Lengkap (Otomatis Kapital)</label>
+                  <input class="input" id="reg-fullname" type="text" placeholder="CONTOH: ANDI WIJAYA" required>
+                </div>
+                <div class="col-6 field">
+                  <label class="field-label" for="reg-username">Username (4–30 karakter)</label>
+                  <input class="input" id="reg-username" type="text" placeholder="andi.wijaya" required>
+                  <span class="field-hint">Huruf, angka, titik (.), atau garis bawah (_).</span>
+                </div>
+                <div class="col-6 field">
+                  <label class="field-label" for="reg-nik">NIK Contoh (16 Digit)</label>
+                  <input class="input mono" id="reg-nik" type="text" maxlength="16" placeholder="3171000000009999" required>
+                </div>
+                <div class="col-6 field">
+                  <label class="field-label" for="reg-phone">Nomor Telepon Indonesia</label>
+                  <input class="input mono" id="reg-phone" type="tel" placeholder="081234567890" required>
+                  <span class="field-hint">Format 08xx atau +62xx.</span>
+                </div>
+                <div class="col-6 field">
+                  <label class="field-label" for="reg-email">Email</label>
+                  <input class="input" id="reg-email" type="email" placeholder="andi@contoh.id" required>
+                </div>
+                <div class="col-6 field">
+                  <label class="field-label" for="reg-password">Password (Min. 8 karakter)</label>
+                  <input class="input" id="reg-password" type="password" placeholder="Huruf dan angka" required>
+                </div>
+              </div>
+
+              <hr class="divider">
+              <span class="meta-label">Alamat Rumah (Menjadi Alamat Utama Pertama)</span>
+
+              <div class="grid-12" style="gap:16px;">
+                <div class="col-6 field">
+                  <label class="field-label" for="reg-province">Provinsi</label>
+                  <input class="input" id="reg-province" type="text" placeholder="DKI Jakarta" required>
+                </div>
+                <div class="col-6 field">
+                  <label class="field-label" for="reg-city">Kota / Kabupaten</label>
+                  <input class="input" id="reg-city" type="text" placeholder="Jakarta Selatan" required>
+                </div>
+                <div class="col-6 field">
+                  <label class="field-label" for="reg-district">Kecamatan</label>
+                  <input class="input" id="reg-district" type="text" placeholder="Kebayoran Baru" required>
+                </div>
+                <div class="col-6 field">
+                  <label class="field-label" for="reg-postal">Kode Pos (5 Digit)</label>
+                  <input class="input mono" id="reg-postal" type="text" maxlength="5" placeholder="12160" required>
+                </div>
+                <div class="col-12 field">
+                  <label class="field-label" for="reg-address">Alamat Lengkap</label>
+                  <textarea class="textarea" id="reg-address" rows="2" placeholder="Nama jalan, nomor rumah, RT/RW" required></textarea>
+                </div>
+              </div>
+
+              <div class="row">
+                <button type="submit" class="btn btn-primary">Daftar sekarang</button>
+                <a href="login.html" class="btn btn-secondary">Sudah punya akun? Masuk</a>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="col-4">
+          <div class="card card-pad-lg stack-3">
+            <span class="meta-label">Ketentuan Registrasi</span>
+            <p class="text-dim" style="margin:0;">1. Nama lengkap otomatis dikonversi menjadi HURUF KAPITAL.</p>
+            <p class="text-dim" style="margin:0;">2. Username dan NIK terkunci setelah pendaftaran.</p>
+            <p class="text-dim" style="margin:0;">3. Alamat rumah tersimpan langsung sebagai alamat pengiriman utama.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/daftar.js"></script>
+</body>
+</html>

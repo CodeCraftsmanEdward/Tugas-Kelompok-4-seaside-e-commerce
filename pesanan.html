@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pesanan Saya — SeaSide</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-access="user">
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <header id="site-header" class="topbar"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container stack-6">
+      <div class="row-between">
+        <div class="stack-2">
+          <span class="tag-pill" style="align-self:flex-start;">Riwayat Transaksi</span>
+          <h1 class="h2">Pesanan saya</h1>
+        </div>
+        <a href="katalog.html" class="btn btn-secondary btn-sm">Belanja lagi</a>
+      </div>
+
+      <div id="order-status-tabs" class="segmented"></div>
+      <div id="orders-list" class="stack-4"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/pesanan.js"></script>
+</body>
+</html>

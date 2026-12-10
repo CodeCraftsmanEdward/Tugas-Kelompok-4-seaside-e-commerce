@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasbor Admin — SeaSide</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-access="admin">
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <header id="site-header" class="topbar"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container stack-6">
+      <div class="row-between">
+        <div class="stack-2">
+          <span class="tag-pill" style="align-self:flex-start;">Panel Operasional</span>
+          <h1 class="h2">Dasbor admin</h1>
+        </div>
+        <a href="admin-pesanan.html" class="btn btn-primary btn-sm">Kelola pesanan</a>
+      </div>
+
+      <div id="dasbor-root" class="stack-6"></div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/admin-dasbor.js"></script>
+</body>
+</html>

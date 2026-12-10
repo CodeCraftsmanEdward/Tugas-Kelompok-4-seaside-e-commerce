@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — SeaSide</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-access="public">
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <header id="site-header" class="topbar"></header>
+
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <div class="grid-12">
+        <div class="col-6">
+          <div class="frame stack-4">
+            <span class="tag-pill">Autentikasi</span>
+            <h1 class="h2">Masuk ke akun SeaSide</h1>
+            <p class="text-dim">Gunakan username atau email yang terdaftar untuk berbelanja, melacak pesanan, atau mengelola toko.</p>
+
+            <div id="login-error" class="banner banner--err hidden" role="alert"></div>
+
+            <form id="login-form" class="stack-4" novalidate>
+              <div class="field">
+                <label class="field-label" for="login-identifier">Username atau Email</label>
+                <input class="input" id="login-identifier" name="identifier" type="text" autocomplete="username" placeholder="demo atau budi@contoh.id" required>
+              </div>
+              <div class="field">
+                <label class="field-label" for="login-password">Password</label>
+                <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+              </div>
+              <div class="row">
+                <button type="submit" class="btn btn-primary">Masuk</button>
+                <a href="daftar.html" class="btn btn-secondary">Buat akun baru</a>
+              </div>
+            </form>
+
+            <div id="reactivate-box" class="card stack-3 hidden">
+              <p style="margin:0;">Akun <strong id="reactivate-username"></strong> saat ini berstatus nonaktif. Aktifkan kembali untuk melanjutkan sesi Anda.</p>
+              <div class="row">
+                <button type="button" class="btn btn-accent" id="reactivate-confirm-btn">Aktifkan kembali akun</button>
+                <button type="button" class="btn btn-secondary" id="reactivate-cancel-btn">Batal</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-6">
+          <div class="card card-pad-lg stack-4">
+            <span class="meta-label">Akun Demo Tersedia</span>
+            <h2 class="h3">Gunakan kredensial bawaan untuk mencoba alur aplikasi</h2>
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>Peran</th>
+                    <th>Username</th>
+                    <th>Password</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Pembeli 1</td>
+                    <td>demo</td>
+                    <td>demo1234</td>
+                    <td><button type="button" class="mini-link" data-fill-login="demo" data-fill-pass="demo1234">Isi form</button></td>
+                  </tr>
+                  <tr>
+                    <td>Pembeli 2</td>
+                    <td>siti</td>
+                    <td>siti1234</td>
+                    <td><button type="button" class="mini-link" data-fill-login="siti" data-fill-pass="siti1234">Isi form</button></td>
+                  </tr>
+                  <tr>
+                    <td>Admin</td>
+                    <td>admin</td>
+                    <td>admin123</td>
+                    <td><button type="button" class="mini-link" data-fill-login="admin" data-fill-pass="admin123">Isi form</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="text-dim" style="margin:0; font-size:12px;">
+              Saat masuk sebagai <code>admin</code> pertama kali, Anda wajib mengganti password bawaan sebelum membuka dasbor.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+:root {
+  /* Color — light (default) */
+  --bg:          #F6F6F5;
+  --bg-fade:     #ECEDED;
+  --surface:     #FFFFFF;
+  --surface-2:   #F0F0EF;
+  --line:        #DEDEDB;
+  --text:        #111113;
+  --text-dim:    #6B6B70;
+  --accent:      #536A98;
+  --accent-fg:   #FFFFFF;
+  --accent-soft: #DCE2EE;
+  --neutral:     #C9C9C4;
+  --neutral-fg:  #111113;
+  --ink:         #111113;
+  --ink-fg:      #F6F6F5;
+
+  /* Status */
+  --ok:   #4F8A5B;
+  --warn: #A8822F;
+  --err:  #B5584C;
+
+  /* Type */
+  --font-display: "Geist", "Inter Tight", system-ui, -apple-system, sans-serif;
+  --font-mono:    "Geist Mono", "JetBrains Mono", "Space Mono", ui-monospace, Menlo, monospace;
+  --font-serif:   "Instrument Serif", "Newsreader", Georgia, serif;
+  --fs-xs:  11px;
+  --fs-sm:  13px;
+  --fs-md:  16px;
+  --fs-xl:  48px;
+  --fs-2xl: 72px;
+  --fs-h1:  clamp(40px, 7vw, 88px);
+  --fs-h2:  clamp(28px, 4vw, 48px);
+
+  /* Space (kelipatan 4) */
+  --s-1:  4px;
+  --s-2:  8px;
+  --s-3:  12px;
+  --s-4:  16px;
+  --s-6:  24px;
+  --s-8:  32px;
+  --s-12: 48px;
+  --s-24: 96px;
+
+  /* Shape */
+  --r-0:      0;
+  --r-widget: 12px;
+  --r-pill:   999px;
+  --border:   1px solid var(--line);
+}
+
+[data-theme="dark"] {
+  --bg:          #0E0E10;
+  --bg-fade:     #151518;
+  --surface:     #19191C;
+  --surface-2:   #232327;
+  --line:        #2E2E33;
+  --text:        #F2F2EE;
+  --text-dim:    #8A8A8F;
+  --accent:      #536A98;
+  --accent-fg:   #F2F2EE;
+  --accent-soft: #2A3550;
+  --neutral:     #B9B8AE;
+  --neutral-fg:  #0E0E10;
+  --ink:         #F2F2EE;
+  --ink-fg:      #0E0E10;
+  --ok:          #6FA876;
+  --warn:        #C9A24A;
+  --err:         #C46A5E;
+}
