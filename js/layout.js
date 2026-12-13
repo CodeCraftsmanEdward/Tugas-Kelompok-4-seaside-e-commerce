@@ -66,12 +66,14 @@
         { href: 'admin-pesanan.html', label: 'Pesanan' },
         { href: 'admin-pengguna.html', label: 'Pengguna' },
         { href: 'admin-pengaturan.html', label: 'Pengaturan' },
-        { href: 'index.html', label: 'Toko' }
+        { href: 'index.html', label: 'Toko' },
+        { href: '#whatsapp-contacts', label: 'Kontak' }
       ];
     } else {
       navItems = [
         { href: 'index.html', label: 'Beranda' },
-        { href: 'katalog.html', label: 'Katalog' }
+        { href: 'katalog.html', label: 'Katalog' },
+        { href: '#whatsapp-contacts', label: 'Kontak' }
       ];
       if (user) {
         navItems.push({ href: 'pesanan.html', label: 'Pesanan' });
@@ -178,7 +180,7 @@
             'Aplikasi demo e-commerce statis. Seluruh data dan pembayaran adalah simulasi di penyimpanan peramban Anda.' +
           '</p>' +
         '</div>' +
-        '<div class="stack-2 footer-contact">' +
+        '<div class="stack-2 footer-contact" id="whatsapp-contacts">' +
           '<strong>Hubungi kami via WhatsApp</strong>' +
           '<span class="text-dim">Pilih admin untuk memulai percakapan:</span>' +
           '<div class="row footer-contact-list">' + contactLinksHtml + '</div>' +
