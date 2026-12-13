@@ -163,7 +163,7 @@
       { name: 'Sandy', phone: '0859-5662-5408', number: '6285956625408' }
     ];
     var contactLinksHtml = whatsappContacts.map(function (contact) {
-      var message = 'Halo ' + contact.name + ', saya ingin bertanya mengenai produk atau pesanan di SeaSide. Mohon bantuannya.';
+      var message = 'Halo ' + contact.name + ', saya pelanggan SeaSide dan ingin meminta bantuan. Saya ingin bertanya tentang [nama produk atau nomor pesanan]. Pertanyaan atau kendala saya: [jelaskan pertanyaan Anda]. Jika terkait pesanan, nomor pesanan saya: [isi nomor pesanan]. Mohon informasikan ketersediaan produk, cara pemesanan atau pembayaran, maupun status dan pengiriman pesanan saya. Terima kasih.';
       return '<a href="https://wa.me/' + contact.number + '?text=' + encodeURIComponent(message) + '" class="mini-link" target="_blank" rel="noopener noreferrer" aria-label="Hubungi ' + contact.name + ' melalui WhatsApp">' +
         U.esc(contact.name) + ' <span class="text-dim">' + U.esc(contact.phone) + '</span>' +
       '</a>';
@@ -181,8 +181,8 @@
           '</p>' +
         '</div>' +
         '<div class="stack-2 footer-contact" id="whatsapp-contacts">' +
-          '<strong>Hubungi kami via WhatsApp</strong>' +
-          '<span class="text-dim">Pilih admin untuk memulai percakapan:</span>' +
+          '<strong>Bantuan pelanggan via WhatsApp</strong>' +
+          '<span class="text-dim">Pilih kontak SeaSide untuk bertanya tentang produk, pemesanan, pembayaran, atau status pesanan Anda:</span>' +
           '<div class="row footer-contact-list">' + contactLinksHtml + '</div>' +
         '</div>' +
         '<div class="row">' +
