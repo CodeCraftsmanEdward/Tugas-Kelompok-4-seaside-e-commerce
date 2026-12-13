@@ -155,6 +155,18 @@
     var footer = document.getElementById('site-footer');
     if (!footer) return;
 
+    var whatsappContacts = [
+      { name: 'Edward', phone: '0857-7481-2775', number: '6285774812775' },
+      { name: 'Ariel', phone: '0882-9127-2595', number: '6288291272595' },
+      { name: 'Sandy', phone: '0859-5662-5408', number: '6285956625408' }
+    ];
+    var contactLinksHtml = whatsappContacts.map(function (contact) {
+      var message = 'Halo ' + contact.name + ', saya ingin bertanya mengenai produk atau pesanan di SeaSide. Mohon bantuannya.';
+      return '<a href="https://wa.me/' + contact.number + '?text=' + encodeURIComponent(message) + '" class="mini-link" target="_blank" rel="noopener noreferrer" aria-label="Hubungi ' + contact.name + ' melalui WhatsApp">' +
+        U.esc(contact.name) + ' <span class="text-dim">' + U.esc(contact.phone) + '</span>' +
+      '</a>';
+    }).join('');
+
     footer.innerHTML =
       '<div class="container footer-inner">' +
         '<div class="stack-2">' +
@@ -165,6 +177,11 @@
           '<p class="text-dim" style="margin:0; font-size:12px;">' +
             'Aplikasi demo e-commerce statis. Seluruh data dan pembayaran adalah simulasi di penyimpanan peramban Anda.' +
           '</p>' +
+        '</div>' +
+        '<div class="stack-2 footer-contact">' +
+          '<strong>Hubungi kami via WhatsApp</strong>' +
+          '<span class="text-dim">Pilih admin untuk memulai percakapan:</span>' +
+          '<div class="row footer-contact-list">' + contactLinksHtml + '</div>' +
         '</div>' +
         '<div class="row">' +
           '<a href="katalog.html" class="mini-link">Katalog</a>' +

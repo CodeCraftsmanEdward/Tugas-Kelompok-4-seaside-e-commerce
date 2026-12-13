@@ -21,6 +21,13 @@ Kode voucher contoh yang dapat dicoba saat *checkout*:
 - `OMBAK25` — Diskon nominal Rp 25.000 (min. belanja Rp 150.000)
 - `LAMA50` — Contoh voucher yang sudah kedaluwarsa
 
+## Kontak WhatsApp
+
+Pilih kontak admin di footer halaman untuk membuka WhatsApp dengan pesan awal tentang pertanyaan produk atau pesanan:
+- Edward — `0857-7481-2775`
+- Ariel — `0882-9127-2595`
+- Sandy — `0859-5662-5408`
+
 ## Batasan & Catatan Keamanan (PLT-06)
 
 - **Simulasi Sisi Klien:** Aplikasi ini tidak memiliki *back-end*. Seluruh autentikasi, validasi, otorisasi peran, dan alur pembayaran berjalan di sisi klien menggunakan `localStorage` (`seaside:v1:state`, `seaside:v1:session`, `seaside:v1:theme`).
