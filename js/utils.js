@@ -178,32 +178,44 @@
     return '<svg class="icon-svg" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
   }
 
-  function productPlaceholderSvg(product) {
-    var sku = esc((product && product.sku) || 'SS-000');
-    var name = esc((product && product.name) || 'SeaSide');
-    var seed = 0;
-    for (var i = 0; i < sku.length; i++) seed += sku.charCodeAt(i);
-    var variant = seed % 3;
-    var shape = '';
-    if (variant === 0) {
-      shape = '<circle cx="120" cy="84" r="42" stroke="currentColor" stroke-width="1"/><circle cx="120" cy="84" r="24" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3"/><line x1="56" y1="84" x2="184" y2="84" stroke="currentColor" stroke-width="1"/>';
-    } else if (variant === 1) {
-      shape = '<rect x="76" y="46" width="88" height="76" stroke="currentColor" stroke-width="1"/><line x1="76" y1="122" x2="164" y2="46" stroke="currentColor" stroke-width="1"/><circle cx="120" cy="84" r="14" stroke="currentColor" stroke-width="1"/>';
-    } else {
-      shape = '<polygon points="120,40 166,120 74,120" stroke="currentColor" stroke-width="1" fill="none"/><ellipse cx="120" cy="96" rx="38" ry="12" stroke="currentColor" stroke-width="1" fill="none"/>';
-    }
-    return '<svg viewBox="0 0 240 180" width="240" height="180" role="img" aria-label="' + name + '" style="color: var(--text-dim);">' +
-      '<rect x="12" y="12" width="216" height="156" fill="none" stroke="currentColor" stroke-width="0.75" stroke-dasharray="2 2"/>' +
-      shape +
-      '<text x="120" y="152" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="10" letter-spacing="1.5">' + sku + '</text>' +
+  function productIllustrationSvg(product) {
+    var sku = product && product.sku;
+    var illustrations = {
+      'SS-TEE-01': '<path d="M92 57l15-10h26l15 10 18 14-13 18-11-8v48H88V81l-11 8-13-18z" fill="#e9775b"/><path d="M107 48q13 18 26 0" fill="#f3b49a"/><path d="M105 99q15-12 30 0" fill="none" stroke="#fff4dd" stroke-width="3"/><circle cx="120" cy="99" r="3" fill="#fff4dd"/>',
+      'SS-TEE-02': '<path d="M92 57l15-10h26l15 10 18 14-13 18-11-8v48H88V81l-11 8-13-18z" fill="#e6c797"/><path d="M107 48l13 17 13-17-7 22h-12z" fill="#fff1d2"/><path d="M120 66v62" stroke="#ac8053" stroke-width="2"/><circle cx="120" cy="79" r="1.8" fill="#8d704f"/><circle cx="120" cy="93" r="1.8" fill="#8d704f"/><circle cx="120" cy="107" r="1.8" fill="#8d704f"/>',
+      'SS-TEE-03': '<path d="M97 56q2-17 23-17t23 17l18 13-12 20-12-8v51H83V81l-12 8-12-20z" fill="#5b668f"/><path d="M97 56q2-17 23-17t23 17l-10 12h-26z" fill="#7683aa"/><path d="M120 68v64m-25-24h15v14H95zm35 0h15v14h-15z" fill="none" stroke="#e8d8a8" stroke-width="2"/><path d="M116 69l4 5 4-5" fill="none" stroke="#e8d8a8" stroke-width="2"/>',
+      'SS-ACC-01': '<path d="M82 88q4-39 38-42 34 3 38 42z" fill="#d28758"/><path d="M67 87q53-14 106 0l-7 15q-46-10-92 0z" fill="#e7a873"/><path d="M83 76h74" stroke="#f3d09e" stroke-width="4"/><path d="M111 48q9-7 18 0" fill="none" stroke="#f3d09e" stroke-width="2"/><path d="M92 98q-4 18 8 25m48-25q4 18-8 25" fill="none" stroke="#8f694c" stroke-width="2"/>',
+      'SS-ACC-02': '<path d="M65 76q0-12 12-12h34q9 0 9 10v17q0 12-12 12H82q-17 0-17-15zm86-2q0-10 9-10h8q12 0 12 12v12q0 15-17 15h-9q-12 0-12-12V74z" fill="#455b6a"/><path d="M120 78q10-8 20 0" fill="none" stroke="#263b49" stroke-width="6"/><path d="M74 75h34q4 0 4 5v10q0 6-7 6H84q-10 0-10-9zm84 0h6q8 0 8 9t-8 12h-6q-5 0-5-6V80q0-5 5-5z" fill="#91cad0" opacity=".8"/><path d="M79 78l17 15m72-15l-11 14" stroke="#d8f3eb" stroke-width="2"/>',
+      'SS-ACC-03': '<path d="M83 48h74l12 83q-43 13-98 0z" fill="#78b8ae"/><path d="M83 48h74l4 23H80z" fill="#f3d29c"/><path d="M83 81h78m-74 11h78m-76 11h78m-76 11h78" stroke="#d5eee0" stroke-width="3"/><path d="M87 52v13m12-13v13m12-13v13m12-13v13m12-13v13m12-13v13" stroke="#b48b62" stroke-width="2"/>',
+      'SS-BAG-01': '<path d="M81 72q0-8 8-8h62q8 0 8 8v62H81z" fill="#cf9d68"/><path d="M98 68V54q0-18 22-18t22 18v14" fill="none" stroke="#805e43" stroke-width="7"/><path d="M92 83h56v42H92z" fill="#e4bd8c"/><path d="M103 94q17 11 34 0" fill="none" stroke="#6b8876" stroke-width="3"/><path d="M89 76h62" stroke="#f0d7b2" stroke-width="2"/>',
+      'SS-BAG-02': '<path d="M90 62h60l-4 16q17 8 15 22l-5 35H84l-5-35q-2-14 15-22z" fill="#394650"/><path d="M90 62h60l-4 17H94z" fill="#e8b866"/><path d="M95 60q24 12 50 0l-3 10H98z" fill="#f1d089"/><path d="M91 96h58m-49 10h40" stroke="#70838a" stroke-width="3"/><circle cx="120" cy="119" r="4" fill="#e8b866"/>',
+      'SS-BAG-03': '<path d="M75 76q0-10 10-10h70q10 0 10 10v49q0 10-10 10H85q-10 0-10-10z" fill="#738a86"/><path d="M82 83h76v34H82z" fill="#a9beb0"/><path d="M82 82q38 8 76 0" fill="none" stroke="#465b59" stroke-width="4"/><path d="M98 91h18v21H98zm27 0h22v21h-22z" fill="#e6d3ad"/><path d="M92 74h56" stroke="#e6d3ad" stroke-width="3"/><circle cx="151" cy="78" r="3" fill="#e6d3ad"/>',
+      'SS-EQP-01': '<path d="M104 50h32v11l10 9v61q0 8-9 8h-34q-9 0-9-8V70l10-9z" fill="#70aaa4"/><path d="M104 50h32v13h-32z" fill="#344e58"/><path d="M101 84h38v34h-38z" fill="#91c8ba"/><path d="M105 91q15-8 30 0" fill="none" stroke="#f5dc9b" stroke-width="3"/><path d="M110 70h20" stroke="#d9efe3" stroke-width="3"/>',
+      'SS-EQP-02': '<path d="M75 75l89-12 10 57-91 14z" fill="#e9b875"/><path d="M83 82l75-10 7 39-76 11z" fill="#9ec8b7"/><path d="M90 86l3 31m17-34l3 31m17-35l3 31m17-35l3 31" stroke="#d9eee0" stroke-width="2"/><path d="M79 76l-8-12m96 1l8-12m-84 81l-8 12m91-15l8 12" stroke="#7b8068" stroke-width="3"/><path d="M87 105q31-13 68-10" fill="none" stroke="#f5dfb2" stroke-width="2"/>',
+      'SS-EQP-03': '<path d="M88 45h63q8 0 8 8v83q0 7-8 7H88q-8 0-8-7V53q0-8 8-8z" fill="#e5c987"/><path d="M91 53h58v75H91z" fill="#fff0c8"/><path d="M97 66h47m-47 10h47m-47 10h47m-47 10h47m-47 10h47m-47 10h31" stroke="#8db7aa" stroke-width="2" stroke-dasharray="2 4"/><path d="M88 45q-9 7 0 14m11-14q-9 7 0 14m11-14q-9 7 0 14m11-14q-9 7 0 14m11-14q-9 7 0 14" stroke="#9c774e" stroke-width="2"/>',
+      'SS-DRF-01': '<path d="M74 111q4-15 19-16 12-1 20-17 5-10 15-5l10 14q8 10 21 15 11 5 9 16-2 10-17 11H91q-17 0-17-18z" fill="#dd785f"/><path d="M113 79q5 16 24 28m-24-25q-8 10-14 23" fill="none" stroke="#f4d5a5" stroke-width="7" stroke-linecap="round"/><path d="M82 121q37 8 77-1" fill="none" stroke="#8c514b" stroke-width="3"/>',
+      'SS-ARC-01': '<path d="M92 57l15-10h26l15 10 18 14-13 18-11-8v48H88V81l-11 8-13-18z" fill="#82a8a0"/><path d="M107 48q13 18 26 0" fill="#b9d1c0"/><path d="M120 75l4 9 10 1-7 6 2 10-9-5-9 5 2-10-7-6 10-1z" fill="#f3d28f"/><path d="M98 119h44" stroke="#d8eee0" stroke-width="2"/>'
+    };
+    var art = illustrations[sku] || '<path d="M85 65h70l18 20v43q0 9-9 9H76q-9 0-9-9V85z" fill="#d99a68"/><path d="M85 65v20h88" fill="none" stroke="#926b4d" stroke-width="4"/><path d="M104 101q16-14 32 0m-32 10q16 14 32 0" fill="none" stroke="#fff0c8" stroke-width="3"/>';
+    return '<svg viewBox="0 0 240 180" width="240" height="180" role="img" aria-label="' + esc((product && product.name) || 'Produk SeaSide') + '">' +
+      '<rect width="240" height="180" rx="12" fill="#e8f2e9"/>' +
+      '<circle cx="183" cy="38" r="17" fill="#f2cb83"/>' +
+      '<path d="M0 113q34-18 68 0t68 0 68 0 68 0v67H0z" fill="#b5d8ca"/>' +
+      '<path d="M0 132q34-18 68 0t68 0 68 0 68 0v48H0z" fill="#7fb6ad"/>' +
+      '<path d="M0 150q34-16 68 0t68 0 68 0 68 0v30H0z" fill="#548d91"/>' +
+      '<path d="M28 52q8-8 16 0m8 0q8-8 16 0" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>' +
+      '<ellipse cx="120" cy="143" rx="58" ry="8" fill="#355b57" opacity=".16"/>' +
+      art +
+      '<circle cx="37" cy="105" r="3" fill="#f2cb83"/><circle cx="202" cy="91" r="2" fill="#fff"/>' +
       '</svg>';
   }
 
   function productMediaHtml(product) {
-    if (product && product.image) {
+    var hasCatalogIllustration = product && /^(?:SS-TEE-0[1-3]|SS-ACC-0[1-3]|SS-BAG-0[1-3]|SS-EQP-0[1-3]|SS-DRF-01|SS-ARC-01)$/.test(product.sku);
+    if (product && product.image && !hasCatalogIllustration) {
       return '<img src="' + esc(product.image) + '" alt="' + esc(product.name) + '">';
     }
-    return productPlaceholderSvg(product);
+    return productIllustrationSvg(product);
   }
 
   var STATUS_META = {
@@ -404,7 +416,8 @@
     formatCountdown: formatCountdown,
     readFileDataUrl: readFileDataUrl,
     icon: icon,
-    productPlaceholderSvg: productPlaceholderSvg,
+    productPlaceholderSvg: productIllustrationSvg,
+    productIllustrationSvg: productIllustrationSvg,
     productMediaHtml: productMediaHtml,
     STATUS_META: STATUS_META,
     renderStatusPill: renderStatusPill,
